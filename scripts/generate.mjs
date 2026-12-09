@@ -363,7 +363,7 @@ function renderProfileSvg(mode, data) {
   <!-- Header -->
   <text x="${padX}" y="46" class="name">Abdullah Ansari <tspan class="handle" dx="4">ordinall</tspan></text>
   <text x="${width - padX}" y="45" text-anchor="end" class="site">ordinall.dev</text>
-  <text x="${padX}" y="70" class="tagline">I make things.</text>
+  <text x="${padX}" y="70" class="tagline">Technology-agnostic software engineer</text>
 
   <line x1="${padX}" y1="92" x2="${width - padX}" y2="92" stroke="${t.divider}" stroke-width="1"/>
 
