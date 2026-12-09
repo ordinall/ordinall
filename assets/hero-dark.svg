@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="168" viewBox="0 0 800 168" role="img" aria-label="ordinall - I make things.">
+  <defs>
+    <radialGradient id="glow-dark" cx="50%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#3d372d" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0e0e0d" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .eyebrow {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        fill: #75726b;
+      }
+      .hero-line {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+        font-size: 40px;
+        letter-spacing: -0.035em;
+      }
+      .hero-prefix {
+        font-weight: 300;
+        fill: #b8b5ad;
+      }
+      .hero-suffix {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+        font-size: 40px;
+        letter-spacing: -0.035em;
+      }
+      .sans-word {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+        font-size: 40px;
+      }
+      .mono-word {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 35px;
+        letter-spacing: -0.03em;
+      }
+      .sub {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        fill: #75726b;
+      }
+      .cycle-item {
+        opacity: 0;
+        animation: wordCycle 15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      @keyframes wordCycle {
+        0%     { opacity: 0; transform: translateY(7px); }
+        3.5%   { opacity: 1; transform: translateY(0px); }
+        16.5%  { opacity: 1; transform: translateY(0px); }
+        20%    { opacity: 0; transform: translateY(-7px); }
+        100%   { opacity: 0; transform: translateY(-7px); }
+      }
+      .pulse-dot {
+        animation: dotPulse 3s ease-in-out infinite;
+      }
+      @keyframes dotPulse {
+        0%, 100% { opacity: 0.45; }
+        50%      { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="799" height="167" rx="10" fill="#0e0e0d" stroke="#2a2926"/>
+  <rect x="1" y="1" width="798" height="166" rx="9.5" fill="url(#glow-dark)"/>
+
+  <!-- Top eyebrow row -->
+  <circle cx="44" cy="40" r="3" fill="#ff8a4c" class="pulse-dot"/>
+  <text x="56" y="44" class="eyebrow">ORDINALL</text>
+  <text x="756" y="44" text-anchor="end" class="sub">ordinall.dev</text>
+
+  <!-- Kinetic headline -->
+  <text x="42" y="104" class="hero-line"><tspan class="hero-prefix">I make </tspan></text>
+  
+  <g class="cycle-item" style="animation-delay: -0.8s;">
+    <text x="42" y="104" class="hero-line"><tspan class="hero-prefix" fill-opacity="0">I make </tspan><tspan class="sans-word" fill="#ff8a4c" font-style="italic" font-weight="500">weird</tspan><tspan class="hero-suffix" fill="#ecebe6" font-weight="500"> things.</tspan></text>
+  </g>
+  <g class="cycle-item" style="animation-delay: 2.2s;">
+    <text x="42" y="104" class="hero-line"><tspan class="hero-prefix" fill-opacity="0">I make </tspan><tspan class="sans-word" fill="#ecebe6" font-style="normal" font-weight="500">useful</tspan><tspan class="hero-suffix" fill="#ecebe6" font-weight="500"> things.</tspan></text>
+  </g>
+  <g class="cycle-item" style="animation-delay: 5.2s;">
+    <text x="42" y="104" class="hero-line"><tspan class="hero-prefix" fill-opacity="0">I make </tspan><tspan class="mono-word" fill="#ff8a4c" font-style="normal" font-weight="500">janky</tspan><tspan class="hero-suffix" fill="#ecebe6" font-weight="500"> things.</tspan></text>
+  </g>
+  <g class="cycle-item" style="animation-delay: 8.2s;">
+    <text x="42" y="104" class="hero-line"><tspan class="hero-prefix" fill-opacity="0">I make </tspan><tspan class="sans-word" fill="#b8b5ad" font-style="italic" font-weight="500">scrappy</tspan><tspan class="hero-suffix" fill="#ecebe6" font-weight="500"> things.</tspan></text>
+  </g>
+  <g class="cycle-item" style="animation-delay: 11.2s;">
+    <text x="42" y="104" class="hero-line"><tspan class="hero-prefix" fill-opacity="0">I make </tspan><tspan class="mono-word" fill="#e05a5a" font-style="normal" font-weight="500">cursed</tspan><tspan class="hero-suffix" fill="#ecebe6" font-weight="500"> things.</tspan></text>
+  </g>
+
+  <!-- Subtle bottom metadata line -->
+  <line x1="42" y1="130" x2="758" y2="130" stroke="#1f1e1c" stroke-width="1"/>
+  <text x="42" y="149" class="sub">Abdullah Ansari</text>
+  <text x="758" y="149" text-anchor="end" class="sub">small tools · web experiments · occasional chaos</text>
+</svg>
