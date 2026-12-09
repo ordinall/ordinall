@@ -86,7 +86,7 @@
   
   
   <text x="36" y="122" class="metric-label">Contributions (1y)</text>
-  <text x="36" y="147" class="metric-val">88</text>
+  <text x="36" y="147" class="metric-val">89</text>
   <line x1="202" y1="112" x2="202" y2="148" stroke="#eef0f4" stroke-width="1"/>
   <text x="218" y="122" class="metric-label">Stars</text>
   <text x="218" y="147" class="metric-val">44</text>
@@ -150,16 +150,16 @@
     <rect x="712.62" y="172.00" width="9.10" height="32" rx="1.25" fill="#3563d8" class="bar" style="animation-delay:0.752s;"/>
     <rect x="726.71" y="190.00" width="9.10" height="14" rx="1.25" fill="#2f3542" class="bar" style="animation-delay:0.766s;"/>
     <rect x="740.81" y="202.00" width="9.10" height="2" rx="1.25" fill="#eceef3" class="bar" style="animation-delay:0.780s;"/>
-    <rect x="754.90" y="187.00" width="9.10" height="17" rx="1.25" fill="#2f3542" class="bar" style="animation-delay:0.794s;"/>
+    <rect x="754.90" y="186.00" width="9.10" height="18" rx="1.25" fill="#2f3542" class="bar" style="animation-delay:0.794s;"/>
   </g>
 
   <!-- Languages -->
   <g class="lang-track">
-    <rect x="36.00" y="222" width="195.99" height="3" rx="1.5" fill="#3563d8"/>
-    <rect x="234.99" y="222" width="134.93" height="3" rx="1.5" fill="#1f242e"/>
-    <rect x="372.92" y="222" width="122.38" height="3" rx="1.5" fill="#767f91"/>
-    <rect x="498.30" y="222" width="97.92" height="3" rx="1.5" fill="#aab2c2"/>
-    <rect x="599.22" y="222" width="164.78" height="3" rx="1.5" fill="#d5d9e2"/>
+    <rect x="36.00" y="222" width="195.95" height="3" rx="1.5" fill="#3563d8"/>
+    <rect x="234.95" y="222" width="135.00" height="3" rx="1.5" fill="#1f242e"/>
+    <rect x="372.95" y="222" width="122.35" height="3" rx="1.5" fill="#767f91"/>
+    <rect x="498.30" y="222" width="97.95" height="3" rx="1.5" fill="#aab2c2"/>
+    <rect x="599.25" y="222" width="164.75" height="3" rx="1.5" fill="#d5d9e2"/>
   </g>
   <g>
     
