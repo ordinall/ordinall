@@ -10,15 +10,17 @@
 
 <br/>
 
+<a href="https://weris.ordinall.dev">weris ↗</a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://eyewatcher.ordinall.dev">eyewatcher ↗</a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://github.com/ordinall/userscripts">userscripts ↗</a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://github.com/ordinall/BetterDiscord-Stuff">BetterDiscord-Stuff ↗</a>
+
+<br/>
+
 <sub>
-  <a href="https://weris.ordinall.dev">weris ↗</a>
-  &nbsp;·&nbsp;
-  <a href="https://eyewatcher.ordinall.dev">eyewatcher ↗</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/ordinall/userscripts">userscripts ↗</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/ordinall/BetterDiscord-Stuff">BetterDiscord-Stuff ↗</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://ordinall.dev">ordinall.dev</a>
   &nbsp;·&nbsp;
   <a href="https://linkedin.com/in/abdullahaansari">linkedin</a>
