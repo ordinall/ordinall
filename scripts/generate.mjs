@@ -13,35 +13,33 @@ const USE_MOCK = process.argv.includes('--mock') || !TOKEN;
 const THEMES = {
   dark: {
     bg: '#0d0e10',
-    bgGlow: '#2b3d63',
-    border: '#23262e',
-    borderSoft: '#191c22',
-    ink: '#eceef2',
-    inkSoft: '#b4b9c4',
-    muted: '#7a808d',
+    border: '#22252c',
+    divider: '#1a1d23',
+    ink: '#eef0f4',
+    inkSoft: '#b0b6c2',
+    muted: '#767d8b',
     accent: '#7aa2f7',
-    barMuted: '#1d2027',
-    barLow: '#3d4452',
-    barMid: '#7c8599',
-    barHigh: '#dfe3ec',
+    barEmpty: '#1b1e25',
+    barLow: '#353b47',
+    barMid: '#687185',
+    barHigh: '#c7cdd9',
     barPeak: '#7aa2f7',
-    langPalette: ['#7aa2f7', '#eceef2', '#9aa1ad', '#5e6573', '#323640'],
+    langPalette: ['#7aa2f7', '#d8dde6', '#8d95a5', '#555c6b', '#2e333d'],
   },
   light: {
-    bg: '#f7f8fa',
-    bgGlow: '#dbe5f7',
-    border: '#dfe3ea',
-    borderSoft: '#e9ecf2',
-    ink: '#14161a',
-    inkSoft: '#454b57',
-    muted: '#747b89',
+    bg: '#ffffff',
+    border: '#e1e4ea',
+    divider: '#eef0f4',
+    ink: '#14171d',
+    inkSoft: '#49505e',
+    muted: '#737b8a',
     accent: '#3563d8',
-    barMuted: '#e4e7ee',
-    barLow: '#bfc6d4',
-    barMid: '#858fa3',
-    barHigh: '#272c36',
+    barEmpty: '#eceef3',
+    barLow: '#c5cbd7',
+    barMid: '#8a93a6',
+    barHigh: '#2f3542',
     barPeak: '#3563d8',
-    langPalette: ['#3563d8', '#14161a', '#747b89', '#a6aebf', '#cfd5e0'],
+    langPalette: ['#3563d8', '#1f242e', '#767f91', '#aab2c2', '#d5d9e2'],
   },
 };
 
@@ -194,13 +192,13 @@ async function fetchGitHubData() {
 function renderProfileSvg(mode, data) {
   const t = THEMES[mode];
   const width = 800;
-  const height = 316;
-  const startX = 44;
-  const innerW = 712;
+  const height = 272;
+  const padX = 36;
+  const innerW = width - padX * 2; // 728
 
-  // 1. Metrics row (4 clean sans-serif columns)
+  // 1. Metrics row (4 clean columns)
   const metrics = [
-    { label: 'Contributions', value: formatNumber(data.contributions) },
+    { label: 'Contributions (1y)', value: formatNumber(data.contributions) },
     { label: 'Stars', value: formatNumber(data.stars) },
     { label: 'Repositories', value: formatNumber(data.repos) },
     { label: 'Followers', value: formatNumber(data.followers) },
@@ -208,58 +206,46 @@ function renderProfileSvg(mode, data) {
   const colW = innerW / 4;
   const metricSvg = metrics
     .map((m, i) => {
-      const x = startX + i * colW;
+      const x = padX + i * colW;
       const divider =
         i > 0
-          ? `<line x1="${x - 16}" y1="162" x2="${x - 16}" y2="202" stroke="${t.borderSoft}" stroke-width="1"/>`
+          ? `<line x1="${x - 16}" y1="112" x2="${x - 16}" y2="148" stroke="${t.divider}" stroke-width="1"/>`
           : '';
       return `
   ${divider}
-  <text x="${x}" y="173" class="metric-label">${escapeXml(m.label)}</text>
-  <text x="${x}" y="201" class="metric-val">${escapeXml(m.value)}</text>`;
+  <text x="${x}" y="122" class="metric-label">${escapeXml(m.label)}</text>
+  <text x="${x}" y="147" class="metric-val">${escapeXml(m.value)}</text>`;
     })
     .join('');
 
-  // 2. 52-week minimalist bar rhythm with calm ambient wave
+  // 2. 52-week contribution bar graph (clean draw-in from baseline on load)
   const weeks = data.weeklyTotals.length ? data.weeklyTotals : Array(52).fill(0);
   const maxWeek = Math.max(1, ...weeks);
   const barCount = weeks.length;
   const gap = 5;
   const barW = (innerW - gap * (barCount - 1)) / barCount;
-  const maxBarH = 30;
-  const baselineY = 256;
+  const maxBarH = 32;
+  const baselineY = 204;
 
   const barsSvg = weeks
     .map((count, i) => {
       const ratio = count / maxWeek;
-      const h = count === 0 ? 2.5 : Math.max(5, Math.round(ratio * maxBarH));
-      const x = (startX + i * (barW + gap)).toFixed(2);
+      const h = count === 0 ? 2 : Math.max(5, Math.round(ratio * maxBarH));
+      const x = (padX + i * (barW + gap)).toFixed(2);
       const y = (baselineY - h).toFixed(2);
-      let fill = t.barMuted;
-      let cls = '';
-      let style = '';
+      let fill = t.barEmpty;
       if (count > 0) {
-        if (ratio >= 0.78) {
-          fill = t.barPeak;
-          cls = ' class="bar-peak"';
-        } else if (ratio >= 0.45) {
-          fill = t.barHigh;
-          cls = ' class="bar-active"';
-        } else if (ratio >= 0.2) {
-          fill = t.barMid;
-          cls = ' class="bar-active"';
-        } else {
-          fill = t.barLow;
-          cls = ' class="bar-active"';
-        }
-        const delay = (i * 0.14).toFixed(2);
-        style = ` style="animation-delay:${delay}s;"`;
+        if (ratio >= 0.72) fill = t.barPeak;
+        else if (ratio >= 0.42) fill = t.barHigh;
+        else if (ratio >= 0.18) fill = t.barMid;
+        else fill = t.barLow;
       }
-      return `<rect x="${x}" y="${y}" width="${barW.toFixed(2)}" height="${h}" rx="1.25" fill="${fill}"${cls}${style}/>`;
+      const delay = (0.08 + i * 0.014).toFixed(3);
+      return `<rect x="${x}" y="${y}" width="${barW.toFixed(2)}" height="${h}" rx="1.25" fill="${fill}" class="bar" style="animation-delay:${delay}s;"/>`;
     })
     .join('\n    ');
 
-  // 3. Ultra-thin 3px language strip + clean sans-serif legend
+  // 3. Language bar (smooth left-to-right draw-in) + crisp inline labels
   const langs = data.languages.length
     ? data.languages
     : [{ name: 'JavaScript', pct: 100 }];
@@ -270,19 +256,19 @@ function renderProfileSvg(mode, data) {
   const rawSum = rawWidths.reduce((a, b) => a + b, 0);
   const scale = usableW / rawSum;
 
-  let cursorX = startX;
+  let cursorX = padX;
   const langBarSvg = langs
     .map((_, i) => {
       const segW = rawWidths[i] * scale;
       const color = t.langPalette[i % t.langPalette.length];
-      const rect = `<rect x="${cursorX.toFixed(2)}" y="272" width="${segW.toFixed(2)}" height="3" rx="1.5" fill="${color}"/>`;
+      const rect = `<rect x="${cursorX.toFixed(2)}" y="222" width="${segW.toFixed(2)}" height="3" rx="1.5" fill="${color}"/>`;
       cursorX += segW + segGap;
       return rect;
     })
     .join('\n    ');
 
-  let legendX = startX;
-  const maxLegendX = 740;
+  let legendX = padX;
+  const maxLegendX = width - padX;
   const langLegendSvg = langs
     .map((l, i) => {
       const color = t.langPalette[i % t.langPalette.length];
@@ -290,53 +276,37 @@ function renderProfileSvg(mode, data) {
       const itemW = 12 + l.name.length * 6.4 + 6 + pctText.length * 6.4 + 24;
       if (legendX + itemW > maxLegendX) return '';
       const item = `
-    <circle cx="${legendX + 3}" cy="292" r="2.75" fill="${color}"/>
-    <text x="${legendX + 11}" y="296" class="legend-name">${escapeXml(l.name)} <tspan class="legend-pct">${pctText}</tspan></text>`;
+    <circle cx="${legendX + 3}" cy="243" r="2.75" fill="${color}"/>
+    <text x="${legendX + 11}" y="247" class="legend-name">${escapeXml(l.name)} <tspan class="legend-pct">${pctText}</tspan></text>`;
       legendX += itemW;
       return item;
     })
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="ordinall — Abdullah Ansari GitHub Profile">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Abdullah Ansari (ordinall) GitHub Profile">
   <defs>
-    <radialGradient id="glow-${mode}" cx="24%" cy="22%" r="58%">
-      <stop offset="0%" stop-color="${t.bgGlow}" stop-opacity="${mode === 'dark' ? '0.34' : '0.45'}"/>
-      <stop offset="100%" stop-color="${t.bg}" stop-opacity="0"/>
-    </radialGradient>
-
-    <linearGradient id="sweep-${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${t.accent}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${t.accent}" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="${t.accent}" stop-opacity="0"/>
-    </linearGradient>
-
-    <clipPath id="rule-clip-${mode}">
-      <rect x="44" y="139" width="712" height="2"/>
-    </clipPath>
-
     <style>
       text {
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
       }
+      .name {
+        font-size: 21px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        fill: ${t.ink};
+      }
       .handle {
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 400;
         fill: ${t.muted};
       }
-      .hero-title {
-        font-size: 40px;
-        letter-spacing: -0.035em;
-      }
-      .hero-light {
-        font-weight: 300;
+      .tagline {
+        font-size: 13.5px;
+        font-weight: 400;
         fill: ${t.inkSoft};
       }
-      .hero-strong {
-        font-weight: 500;
-        fill: ${t.ink};
-      }
-      .hero-sub {
-        font-size: 13.5px;
+      .site {
+        font-size: 13px;
         font-weight: 400;
         fill: ${t.muted};
       }
@@ -346,9 +316,9 @@ function renderProfileSvg(mode, data) {
         fill: ${t.muted};
       }
       .metric-val {
-        font-size: 26px;
+        font-size: 22px;
         font-weight: 500;
-        letter-spacing: -0.03em;
+        letter-spacing: -0.025em;
         fill: ${t.ink};
       }
       .legend-name {
@@ -362,80 +332,51 @@ function renderProfileSvg(mode, data) {
         fill: ${t.muted};
       }
 
-      /* Calm, restrained ambient motion */
-      .glow-ambient {
-        animation: glowBreathe 8s ease-in-out infinite;
+      /* Clean, purposeful data reveal animations */
+      .bar {
+        transform-origin: 0px ${baselineY}px;
+        animation: barRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
-      @keyframes glowBreathe {
-        0%, 100% { opacity: 0.7; }
-        50%      { opacity: 1; }
-      }
-
-      .pulse-dot {
-        animation: dotPulse 3.6s ease-in-out infinite;
-      }
-      @keyframes dotPulse {
-        0%, 100% { opacity: 0.4; }
-        50%      { opacity: 1; }
+      @keyframes barRise {
+        from { transform: scaleY(0); opacity: 0.25; }
+        to   { transform: scaleY(1); opacity: 1; }
       }
 
-      .rule-sweep {
-        animation: hairlineSweep 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      .lang-track {
+        transform-origin: ${padX}px 223.5px;
+        animation: trackReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
       }
-      @keyframes hairlineSweep {
-        0%   { transform: translateX(-160px); opacity: 0; }
-        12%  { opacity: 0.9; }
-        52%  { opacity: 0.9; }
-        65%  { transform: translateX(760px); opacity: 0; }
-        100% { transform: translateX(760px); opacity: 0; }
+      @keyframes trackReveal {
+        from { transform: scaleX(0); opacity: 0.4; }
+        to   { transform: scaleX(1); opacity: 1; }
       }
 
-      .bar-active {
-        animation: barWave 9s ease-in-out infinite;
-      }
-      @keyframes barWave {
-        0%, 76%, 100% { opacity: 0.82; }
-        88%           { opacity: 1; }
-      }
-
-      .bar-peak {
-        animation: peakGlow 4.2s ease-in-out infinite;
-      }
-      @keyframes peakGlow {
-        0%, 100% { opacity: 0.74; }
-        50%      { opacity: 1; }
+      @media (prefers-reduced-motion: reduce) {
+        .bar, .lang-track { animation: none; }
       }
     </style>
   </defs>
 
-  <!-- Unified canvas -->
-  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${t.bg}" stroke="${t.border}"/>
-  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="11.5" fill="url(#glow-${mode})" class="glow-ambient"/>
+  <!-- Flat matte architectural surface -->
+  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" fill="${t.bg}" stroke="${t.border}"/>
 
   <!-- Header -->
-  <circle cx="47" cy="37" r="2.75" fill="${t.accent}" class="pulse-dot"/>
-  <text x="58" y="41" class="handle">ordinall</text>
-  <text x="756" y="41" text-anchor="end" class="handle">ordinall.dev</text>
+  <text x="${padX}" y="46" class="name">Abdullah Ansari <tspan class="handle" dx="4">ordinall</tspan></text>
+  <text x="${width - padX}" y="45" text-anchor="end" class="site">ordinall.dev</text>
+  <text x="${padX}" y="70" class="tagline">I make things.</text>
 
-  <text x="44" y="92" class="hero-title"><tspan class="hero-light">I make </tspan><tspan class="hero-strong">things</tspan><tspan fill="${t.accent}" font-weight="500">.</tspan></text>
-  <text x="44" y="117" class="hero-sub">Abdullah Ansari  ·  software, small tools &amp; web experiments</text>
+  <line x1="${padX}" y1="92" x2="${width - padX}" y2="92" stroke="${t.divider}" stroke-width="1"/>
 
-  <!-- Hairline with subtle light trace -->
-  <line x1="44" y1="140" x2="756" y2="140" stroke="${t.borderSoft}" stroke-width="1"/>
-  <g clip-path="url(#rule-clip-${mode})">
-    <rect x="44" y="139.5" width="150" height="1.2" fill="url(#sweep-${mode})" class="rule-sweep"/>
-  </g>
-
-  <!-- Live Metrics -->
+  <!-- Metrics -->
   ${metricSvg}
 
-  <!-- 52-Week Activity Rhythm -->
+  <!-- 52-Week Contributions -->
   <g>
     ${barsSvg}
   </g>
 
   <!-- Languages -->
-  <g>
+  <g class="lang-track">
     ${langBarSvg}
   </g>
   <g>
@@ -454,7 +395,7 @@ async function main() {
     fs.writeFile(path.join(ASSETS_DIR, 'profile-light.svg'), renderProfileSvg('light', data), 'utf8'),
   ]);
 
-  console.log(`Generated unified profile SVGs in ${ASSETS_DIR}`);
+  console.log(`Generated profile SVGs in ${ASSETS_DIR}`);
 }
 
 main().catch((err) => {
