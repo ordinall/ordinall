@@ -86,7 +86,7 @@
   
   
   <text x="36" y="122" class="metric-label">Contributions (1y)</text>
-  <text x="36" y="147" class="metric-val">89</text>
+  <text x="36" y="147" class="metric-val">96</text>
   <line x1="202" y1="112" x2="202" y2="148" stroke="#1a1d23" stroke-width="1"/>
   <text x="218" y="122" class="metric-label">Stars</text>
   <text x="218" y="147" class="metric-val">44</text>
@@ -95,7 +95,7 @@
   <text x="400" y="147" class="metric-val">10</text>
   <line x1="566" y1="112" x2="566" y2="148" stroke="#1a1d23" stroke-width="1"/>
   <text x="582" y="122" class="metric-label">Followers</text>
-  <text x="582" y="147" class="metric-val">38</text>
+  <text x="582" y="147" class="metric-val">39</text>
 
   <!-- 52-Week Contributions -->
   <g>
@@ -150,28 +150,28 @@
     <rect x="712.62" y="172.00" width="9.10" height="32" rx="1.25" fill="#7aa2f7" class="bar" style="animation-delay:0.752s;"/>
     <rect x="726.71" y="190.00" width="9.10" height="14" rx="1.25" fill="#c7cdd9" class="bar" style="animation-delay:0.766s;"/>
     <rect x="740.81" y="202.00" width="9.10" height="2" rx="1.25" fill="#1b1e25" class="bar" style="animation-delay:0.780s;"/>
-    <rect x="754.90" y="186.00" width="9.10" height="18" rx="1.25" fill="#c7cdd9" class="bar" style="animation-delay:0.794s;"/>
+    <rect x="754.90" y="178.00" width="9.10" height="26" rx="1.25" fill="#7aa2f7" class="bar" style="animation-delay:0.794s;"/>
   </g>
 
   <!-- Languages -->
   <g class="lang-track">
-    <rect x="36.00" y="222" width="195.95" height="3" rx="1.5" fill="#7aa2f7"/>
-    <rect x="234.95" y="222" width="135.00" height="3" rx="1.5" fill="#d8dde6"/>
-    <rect x="372.95" y="222" width="122.35" height="3" rx="1.5" fill="#8d95a5"/>
-    <rect x="498.30" y="222" width="97.95" height="3" rx="1.5" fill="#555c6b"/>
-    <rect x="599.25" y="222" width="164.75" height="3" rx="1.5" fill="#2e333d"/>
+    <rect x="36.00" y="222" width="215.89" height="3" rx="1.5" fill="#7aa2f7"/>
+    <rect x="254.89" y="222" width="168.67" height="3" rx="1.5" fill="#d8dde6"/>
+    <rect x="426.56" y="222" width="105.32" height="3" rx="1.5" fill="#8d95a5"/>
+    <rect x="534.88" y="222" width="84.31" height="3" rx="1.5" fill="#555c6b"/>
+    <rect x="622.19" y="222" width="141.81" height="3" rx="1.5" fill="#2e333d"/>
   </g>
   <g>
     
     <circle cx="39" cy="243" r="2.75" fill="#7aa2f7"/>
-    <text x="47" y="247" class="legend-name">ShaderLab <tspan class="legend-pct">27%</tspan></text>
-    <circle cx="157.8" cy="243" r="2.75" fill="#d8dde6"/>
-    <text x="165.8" y="247" class="legend-name">HTML <tspan class="legend-pct">19%</tspan></text>
+    <text x="47" y="247" class="legend-name">HTML <tspan class="legend-pct">30%</tspan></text>
+    <circle cx="125.80000000000001" cy="243" r="2.75" fill="#d8dde6"/>
+    <text x="133.8" y="247" class="legend-name">ShaderLab <tspan class="legend-pct">24%</tspan></text>
     <circle cx="244.60000000000002" cy="243" r="2.75" fill="#8d95a5"/>
-    <text x="252.60000000000002" y="247" class="legend-name">C <tspan class="legend-pct">17%</tspan></text>
+    <text x="252.60000000000002" y="247" class="legend-name">C <tspan class="legend-pct">15%</tspan></text>
     <circle cx="312.20000000000005" cy="243" r="2.75" fill="#555c6b"/>
-    <text x="320.20000000000005" y="247" class="legend-name">JavaScript <tspan class="legend-pct">14%</tspan></text>
+    <text x="320.20000000000005" y="247" class="legend-name">JavaScript <tspan class="legend-pct">12%</tspan></text>
     <circle cx="437.40000000000003" cy="243" r="2.75" fill="#2e333d"/>
-    <text x="445.40000000000003" y="247" class="legend-name">Other <tspan class="legend-pct">23%</tspan></text>
+    <text x="445.40000000000003" y="247" class="legend-name">Other <tspan class="legend-pct">20%</tspan></text>
   </g>
 </svg>
