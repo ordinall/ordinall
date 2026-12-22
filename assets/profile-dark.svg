@@ -95,7 +95,7 @@
   <text x="400" y="147" class="metric-val">10</text>
   <line x1="566" y1="112" x2="566" y2="148" stroke="#1a1d23" stroke-width="1"/>
   <text x="582" y="122" class="metric-label">Followers</text>
-  <text x="582" y="147" class="metric-val">39</text>
+  <text x="582" y="147" class="metric-val">40</text>
 
   <!-- 52-Week Contributions -->
   <g>
