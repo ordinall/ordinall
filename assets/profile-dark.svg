@@ -86,7 +86,7 @@
   
   
   <text x="36" y="122" class="metric-label">Contributions (1y)</text>
-  <text x="36" y="147" class="metric-val">123</text>
+  <text x="36" y="147" class="metric-val">125</text>
   <line x1="202" y1="112" x2="202" y2="148" stroke="#1a1d23" stroke-width="1"/>
   <text x="218" y="122" class="metric-label">Stars</text>
   <text x="218" y="147" class="metric-val">44</text>
@@ -150,28 +150,28 @@
     <rect x="712.62" y="177.00" width="9.10" height="27" rx="1.25" fill="#7aa2f7" class="bar" style="animation-delay:0.752s;"/>
     <rect x="726.71" y="202.00" width="9.10" height="2" rx="1.25" fill="#1b1e25" class="bar" style="animation-delay:0.766s;"/>
     <rect x="740.81" y="199.00" width="9.10" height="5" rx="1.25" fill="#353b47" class="bar" style="animation-delay:0.780s;"/>
-    <rect x="754.90" y="175.00" width="9.10" height="29" rx="1.25" fill="#7aa2f7" class="bar" style="animation-delay:0.794s;"/>
+    <rect x="754.90" y="173.00" width="9.10" height="31" rx="1.25" fill="#7aa2f7" class="bar" style="animation-delay:0.794s;"/>
   </g>
 
   <!-- Languages -->
   <g class="lang-track">
-    <rect x="36.00" y="222" width="341.51" height="3" rx="1.5" fill="#7aa2f7"/>
-    <rect x="380.51" y="222" width="129.44" height="3" rx="1.5" fill="#d8dde6"/>
-    <rect x="512.95" y="222" width="99.41" height="3" rx="1.5" fill="#8d95a5"/>
-    <rect x="615.35" y="222" width="62.07" height="3" rx="1.5" fill="#555c6b"/>
-    <rect x="680.42" y="222" width="83.58" height="3" rx="1.5" fill="#2e333d"/>
+    <rect x="36.00" y="222" width="386.04" height="3" rx="1.5" fill="#7aa2f7"/>
+    <rect x="425.04" y="222" width="114.04" height="3" rx="1.5" fill="#d8dde6"/>
+    <rect x="542.09" y="222" width="87.58" height="3" rx="1.5" fill="#8d95a5"/>
+    <rect x="632.67" y="222" width="54.69" height="3" rx="1.5" fill="#555c6b"/>
+    <rect x="690.36" y="222" width="73.64" height="3" rx="1.5" fill="#2e333d"/>
   </g>
   <g>
     
     <circle cx="39" cy="243" r="2.75" fill="#7aa2f7"/>
-    <text x="47" y="247" class="legend-name">JavaScript <tspan class="legend-pct">48%</tspan></text>
+    <text x="47" y="247" class="legend-name">JavaScript <tspan class="legend-pct">54%</tspan></text>
     <circle cx="164.2" cy="243" r="2.75" fill="#d8dde6"/>
-    <text x="172.2" y="247" class="legend-name">HTML <tspan class="legend-pct">18%</tspan></text>
+    <text x="172.2" y="247" class="legend-name">HTML <tspan class="legend-pct">16%</tspan></text>
     <circle cx="251" cy="243" r="2.75" fill="#8d95a5"/>
-    <text x="259" y="247" class="legend-name">ShaderLab <tspan class="legend-pct">14%</tspan></text>
+    <text x="259" y="247" class="legend-name">ShaderLab <tspan class="legend-pct">12%</tspan></text>
     <circle cx="369.8" cy="243" r="2.75" fill="#555c6b"/>
-    <text x="377.8" y="247" class="legend-name">C <tspan class="legend-pct">9%</tspan></text>
+    <text x="377.8" y="247" class="legend-name">C <tspan class="legend-pct">8%</tspan></text>
     <circle cx="431" cy="243" r="2.75" fill="#2e333d"/>
-    <text x="439" y="247" class="legend-name">Other <tspan class="legend-pct">12%</tspan></text>
+    <text x="439" y="247" class="legend-name">Other <tspan class="legend-pct">10%</tspan></text>
   </g>
 </svg>
